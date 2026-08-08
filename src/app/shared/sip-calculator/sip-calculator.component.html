@@ -1,0 +1,117 @@
+<div class="bg-ink-900 grid-paper rounded-2xl p-6 sm:p-8 text-white">
+  <div class="flex items-center justify-between mb-6">
+    <span class="text-xs uppercase tracking-widest text-white/50">SIP Projection Engine</span>
+    <span class="flex items-center gap-1.5 text-xs text-signal-600">
+      <span class="w-1.5 h-1.5 rounded-full bg-signal-600 animate-pulse"></span> live
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    <!-- Controls -->
+    <div class="lg:col-span-3 space-y-6">
+      <div>
+        <div class="flex items-baseline justify-between mb-2">
+          <label for="monthly" class="text-sm text-white/70">Monthly investment</label>
+          <span class="tick text-lg font-medium">₹{{ monthly().toLocaleString('en-IN') }}</span>
+        </div>
+        <input
+          id="monthly"
+          type="range"
+          class="qm-slider"
+          [min]="minMonthly"
+          [max]="maxMonthly"
+          step="500"
+          [ngModel]="monthly()"
+          (ngModelChange)="setMonthly($event)"
+        />
+        <div class="flex justify-between text-[11px] text-white/40 mt-1 tick">
+          <span>₹500</span><span>₹1,00,000</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-baseline justify-between mb-2">
+          <label for="rate" class="text-sm text-white/70">Expected return (p.a.)</label>
+          <span class="tick text-lg font-medium">{{ rate() }}%</span>
+        </div>
+        <input
+          id="rate"
+          type="range"
+          class="qm-slider"
+          [min]="minRate"
+          [max]="maxRate"
+          step="0.5"
+          [ngModel]="rate()"
+          (ngModelChange)="setRate($event)"
+        />
+        <div class="flex justify-between text-[11px] text-white/40 mt-1 tick">
+          <span>5%</span><span>25%</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-baseline justify-between mb-2">
+          <label for="years" class="text-sm text-white/70">Time horizon</label>
+          <span class="tick text-lg font-medium">{{ years() }} yrs</span>
+        </div>
+        <input
+          id="years"
+          type="range"
+          class="qm-slider"
+          [min]="minYears"
+          [max]="maxYears"
+          step="1"
+          [ngModel]="years()"
+          (ngModelChange)="setYears($event)"
+        />
+        <div class="flex justify-between text-[11px] text-white/40 mt-1 tick">
+          <span>1 yr</span><span>30 yrs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output -->
+    <div class="lg:col-span-2 flex flex-col items-center justify-center border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8">
+      <div class="relative w-44 h-44">
+        <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90">
+          <circle cx="80" cy="80" r="70" fill="none" stroke="#1A2236" stroke-width="14" />
+          <circle
+            cx="80" cy="80" r="70" fill="none" stroke="#00B37E" stroke-width="14"
+            stroke-linecap="round"
+            [attr.stroke-dasharray]="circumference()"
+            [attr.stroke-dashoffset]="circumference() - gainsArc()"
+            style="transition: stroke-dashoffset 0.2s ease"
+          />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span class="text-[11px] text-white/50 uppercase tracking-wide">Projected value</span>
+          <span class="tick text-xl font-semibold cursor-blink">{{ futureValueDisplay() }}</span>
+        </div>
+      </div>
+
+      <div class="w-full mt-6 space-y-2 text-sm">
+        <div class="flex justify-between">
+          <span class="flex items-center gap-2 text-white/70"><span class="w-2.5 h-2.5 rounded-sm bg-[#1A2236] border border-white/20"></span>Invested</span>
+          <span class="tick">{{ investedDisplay() }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="flex items-center gap-2 text-white/70"><span class="w-2.5 h-2.5 rounded-sm bg-signal-600"></span>Est. gains</span>
+          <span class="tick text-signal-600">{{ gainsDisplay() }}</span>
+        </div>
+      </div>
+
+      <div class="w-full flex flex-col sm:flex-row gap-3 mt-6">
+        <a
+          [href]="waLink()"
+          target="_blank"
+          rel="noopener"
+          class="flex-1 text-center bg-signal-600 hover:bg-signal-600/90 text-white text-sm font-semibold px-4 py-2.5 rounded-md transition-colors"
+        >Start via WhatsApp</a>
+        <a
+          routerLink="/contact"
+          class="flex-1 text-center bg-white/10 hover:bg-white/15 text-white text-sm font-semibold px-4 py-2.5 rounded-md transition-colors"
+        >Request Portfolio Setup</a>
+      </div>
+    </div>
+  </div>
+</div>

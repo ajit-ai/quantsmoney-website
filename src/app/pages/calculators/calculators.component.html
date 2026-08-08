@@ -1,0 +1,230 @@
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-4">
+  <span class="text-xs uppercase tracking-widest text-muted">Calculators Suite</span>
+  <h1 class="font-display font-bold text-3xl sm:text-4xl text-ink-900 mt-2 mb-3">Run the numbers before you commit.</h1>
+  <p class="text-muted max-w-2xl mb-8">Every figure below recalculates live as you move the sliders — the same engine our team uses when mapping a portfolio to your goals.</p>
+
+  <div class="flex flex-wrap gap-2 border-b border-line pb-4 mb-10">
+    @for (t of tabs; track t.id) {
+      <button
+        type="button"
+        (click)="setTab(t.id)"
+        class="text-sm font-medium px-4 py-2 rounded-md transition-colors"
+        [class.bg-ink-900]="tab() === t.id"
+        [class.text-white]="tab() === t.id"
+        [class.text-ink-700]="tab() !== t.id"
+        [class.hover:bg-line]="tab() !== t.id"
+      >{{ t.label }}</button>
+    }
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+
+  @if (tab() === 'sip') {
+    <qm-sip-calculator></qm-sip-calculator>
+  }
+
+  @if (tab() === 'lumpsum') {
+    <div class="bg-ink-900 grid-paper rounded-2xl p-6 sm:p-8 text-white">
+      <span class="text-xs uppercase tracking-widest text-white/50 block mb-6">Lumpsum Projection</span>
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div class="lg:col-span-3 space-y-6">
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <label class="text-sm text-white/70">One-time investment</label>
+              <span class="tick text-lg font-medium">₹{{ lsAmount().toLocaleString('en-IN') }}</span>
+            </div>
+            <input type="range" class="qm-slider" min="10000" max="5000000" step="10000"
+              [ngModel]="lsAmount()" (ngModelChange)="lsAmount.set($event)" />
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <label class="text-sm text-white/70">Expected return (p.a.)</label>
+              <span class="tick text-lg font-medium">{{ lsRate() }}%</span>
+            </div>
+            <input type="range" class="qm-slider" min="5" max="25" step="0.5"
+              [ngModel]="lsRate()" (ngModelChange)="lsRate.set($event)" />
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <label class="text-sm text-white/70">Time horizon</label>
+              <span class="tick text-lg font-medium">{{ lsYears() }} yrs</span>
+            </div>
+            <input type="range" class="qm-slider" min="1" max="30" step="1"
+              [ngModel]="lsYears()" (ngModelChange)="lsYears.set($event)" />
+          </div>
+        </div>
+        <div class="lg:col-span-2 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8 space-y-4">
+          <div>
+            <span class="text-[11px] text-white/50 uppercase tracking-wide block">Projected value</span>
+            <span class="tick text-2xl font-semibold cursor-blink">{{ lsFutureValueDisplay() }}</span>
+          </div>
+          <div class="flex justify-between text-sm border-t border-white/10 pt-3">
+            <span class="text-white/70">Invested</span><span class="tick">{{ lsAmountDisplay() }}</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-white/70">Est. gains</span><span class="tick text-signal-600">{{ lsGainsDisplay() }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (tab() === 'retirement') {
+    <div class="bg-ink-900 grid-paper rounded-2xl p-6 sm:p-8 text-white">
+      <span class="text-xs uppercase tracking-widest text-white/50 block mb-6">Retirement Corpus Planner</span>
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div class="lg:col-span-3 space-y-6">
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <div class="flex items-baseline justify-between mb-2">
+                <label class="text-sm text-white/70">Current age</label>
+                <span class="tick text-base font-medium">{{ rCurrentAge() }}</span>
+              </div>
+              <input type="range" class="qm-slider" min="18" max="55" step="1"
+                [ngModel]="rCurrentAge()" (ngModelChange)="rCurrentAge.set($event)" />
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between mb-2">
+                <label class="text-sm text-white/70">Retirement age</label>
+                <span class="tick text-base font-medium">{{ rRetireAge() }}</span>
+              </div>
+              <input type="range" class="qm-slider" min="45" max="70" step="1"
+                [ngModel]="rRetireAge()" (ngModelChange)="rRetireAge.set($event)" />
+            </div>
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <label class="text-sm text-white/70">Life expectancy</label>
+              <span class="tick text-base font-medium">{{ rLifeExpectancy() }}</span>
+            </div>
+            <input type="range" class="qm-slider" min="70" max="100" step="1"
+              [ngModel]="rLifeExpectancy()" (ngModelChange)="rLifeExpectancy.set($event)" />
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <label class="text-sm text-white/70">Current monthly expenses</label>
+              <span class="tick text-base font-medium">₹{{ rMonthlyExpense().toLocaleString('en-IN') }}</span>
+            </div>
+            <input type="range" class="qm-slider" min="10000" max="300000" step="5000"
+              [ngModel]="rMonthlyExpense()" (ngModelChange)="rMonthlyExpense.set($event)" />
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <div class="flex items-baseline justify-between mb-2">
+                <label class="text-sm text-white/70">Inflation (p.a.)</label>
+                <span class="tick text-base font-medium">{{ rInflation() }}%</span>
+              </div>
+              <input type="range" class="qm-slider" min="3" max="10" step="0.5"
+                [ngModel]="rInflation()" (ngModelChange)="rInflation.set($event)" />
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between mb-2">
+                <label class="text-sm text-white/70">Post-retirement return</label>
+                <span class="tick text-base font-medium">{{ rPostReturn() }}%</span>
+              </div>
+              <input type="range" class="qm-slider" min="4" max="14" step="0.5"
+                [ngModel]="rPostReturn()" (ngModelChange)="rPostReturn.set($event)" />
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-2 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8 space-y-4">
+          <div>
+            <span class="text-[11px] text-white/50 uppercase tracking-wide block">Corpus required at {{ rRetireAge() }}</span>
+            <span class="tick text-2xl font-semibold cursor-blink">{{ rCorpusRequiredDisplay() }}</span>
+          </div>
+          <div class="flex justify-between text-sm border-t border-white/10 pt-3">
+            <span class="text-white/70">Monthly expense then</span><span class="tick">{{ rFutureMonthlyExpenseDisplay() }}</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-white/70">Required monthly SIP</span><span class="tick text-signal-600">{{ rRequiredMonthlySipDisplay() }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (tab() === 'elss') {
+    <div class="bg-ink-900 grid-paper rounded-2xl p-6 sm:p-8 text-white">
+      <div class="flex items-center justify-between mb-6">
+        <span class="text-xs uppercase tracking-widest text-white/50">ELSS Tax-Saving Estimator</span>
+        <div class="flex gap-1 bg-white/10 rounded-md p-1">
+          <button type="button" (click)="eMode.set('sip')"
+            class="text-xs px-3 py-1.5 rounded"
+            [class.bg-signal-600]="eMode() === 'sip'">SIP</button>
+          <button type="button" (click)="eMode.set('lumpsum')"
+            class="text-xs px-3 py-1.5 rounded"
+            [class.bg-signal-600]="eMode() === 'lumpsum'">Lumpsum</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div class="lg:col-span-3 space-y-6">
+          @if (eMode() === 'sip') {
+            <div>
+              <div class="flex items-baseline justify-between mb-2">
+                <label class="text-sm text-white/70">Monthly ELSS SIP</label>
+                <span class="tick text-lg font-medium">₹{{ eSipAmount().toLocaleString('en-IN') }}</span>
+              </div>
+              <input type="range" class="qm-slider" min="500" max="50000" step="500"
+                [ngModel]="eSipAmount()" (ngModelChange)="eSipAmount.set($event)" />
+            </div>
+          } @else {
+            <div>
+              <div class="flex items-baseline justify-between mb-2">
+                <label class="text-sm text-white/70">Lumpsum ELSS investment</label>
+                <span class="tick text-lg font-medium">₹{{ eLumpsumAmount().toLocaleString('en-IN') }}</span>
+              </div>
+              <input type="range" class="qm-slider" min="5000" max="500000" step="5000"
+                [ngModel]="eLumpsumAmount()" (ngModelChange)="eLumpsumAmount.set($event)" />
+            </div>
+          }
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <label class="text-sm text-white/70">Expected return (p.a.)</label>
+              <span class="tick text-lg font-medium">{{ eRate() }}%</span>
+            </div>
+            <input type="range" class="qm-slider" min="5" max="20" step="0.5"
+              [ngModel]="eRate()" (ngModelChange)="eRate.set($event)" />
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <label class="text-sm text-white/70">Holding period (min. 3 yrs lock-in)</label>
+              <span class="tick text-lg font-medium">{{ eYears() }} yrs</span>
+            </div>
+            <input type="range" class="qm-slider" min="3" max="25" step="1"
+              [ngModel]="eYears()" (ngModelChange)="eYears.set($event)" />
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <label class="text-sm text-white/70">Your income tax slab</label>
+              <span class="tick text-lg font-medium">{{ eSlab() }}%</span>
+            </div>
+            <div class="flex gap-2">
+              @for (s of [5, 20, 30]; track s) {
+                <button type="button" (click)="eSlab.set(s)"
+                  class="flex-1 text-xs py-2 rounded border tick"
+                  [class.bg-quant-600]="eSlab() === s"
+                  [ngClass]="eSlab() === s ? 'border-quant-600' : 'border-white/15'">{{ s }}%</button>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-2 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8 space-y-4">
+          <div>
+            <span class="text-[11px] text-white/50 uppercase tracking-wide block">Tax saved this year</span>
+            <span class="tick text-2xl font-semibold text-amber cursor-blink">{{ eTaxSavedDisplay() }}</span>
+          </div>
+          <div class="flex justify-between text-sm border-t border-white/10 pt-3">
+            <span class="text-white/70">Invested</span><span class="tick">{{ eInvestedDisplay() }}</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-white/70">Projected value at exit</span><span class="tick text-signal-600">{{ eFutureValueDisplay() }}</span>
+          </div>
+          <p class="text-[11px] text-white/40 leading-relaxed pt-2">
+            Section 80C deduction capped at ₹1,50,000/year. Tax saved is indicative and depends on your total taxable income.
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+</section>

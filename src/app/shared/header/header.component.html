@@ -1,0 +1,81 @@
+<div class="bg-ink-900 text-white/80 text-xs">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between">
+    <span class="tick tracking-wide">AMFI Registered Distributor &nbsp;|&nbsp; ARN-184920</span>
+    <a routerLink="/disclaimer" class="hidden sm:inline hover:text-white transition-colors">Regulatory Disclosures</a>
+  </div>
+</div>
+
+<header
+  class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-line transition-shadow"
+  [class.shadow-sm]="scrolled()"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+      <a routerLink="/" class="flex items-center gap-2 shrink-0" (click)="closeMenu()">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="26" height="26" rx="6" fill="#2D4BFF"/>
+          <path d="M5 18L10.5 11.5L14.5 15L21 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16.5 7H21V11.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="font-display font-bold text-lg tracking-tight text-ink-900">Quantsmoney</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        @for (link of navLinks; track link.path) {
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="text-quant-600"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+            class="text-sm font-medium text-ink-700 hover:text-quant-600 transition-colors"
+          >{{ link.label }}</a>
+        }
+      </nav>
+
+      <div class="hidden md:block">
+        <a
+          routerLink="/contact"
+          class="inline-flex items-center gap-1.5 bg-signal-600 hover:bg-signal-600/90 text-white text-sm font-semibold px-4 py-2 rounded-md transition-colors"
+        >
+          Start SIP / Invest Now
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="md:hidden p-2 -mr-2 text-ink-900"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Toggle navigation menu"
+      >
+        @if (!menuOpen()) {
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        } @else {
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <div class="md:hidden border-t border-line bg-white">
+      <nav class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1">
+        @for (link of navLinks; track link.path) {
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="text-quant-600 bg-quant-50"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+            class="px-3 py-2.5 rounded-md text-sm font-medium text-ink-700"
+            (click)="closeMenu()"
+          >{{ link.label }}</a>
+        }
+        <a
+          routerLink="/contact"
+          (click)="closeMenu()"
+          class="mt-2 text-center bg-signal-600 text-white text-sm font-semibold px-4 py-2.5 rounded-md"
+        >
+          Start SIP / Invest Now
+        </a>
+      </nav>
+    </div>
+  }
+</header>

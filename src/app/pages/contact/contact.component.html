@@ -1,0 +1,133 @@
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+    <div class="lg:col-span-2">
+      <span class="text-xs uppercase tracking-widest text-muted">Contact</span>
+      <h1 class="font-display font-bold text-3xl text-ink-900 mt-2 mb-4">Let's map a plan to your goal.</h1>
+      <p class="text-muted leading-relaxed mb-8">
+        Share a few details and an AMFI-registered advisor from our desk will reach out — usually
+        within a business day. Prefer to talk now? Message us directly on WhatsApp.
+      </p>
+
+      <a
+        [href]="waHref()"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center gap-2 bg-signal-600 hover:bg-signal-600/90 text-white text-sm font-semibold px-5 py-3 rounded-md transition-colors mb-10"
+      >
+        Chat on WhatsApp
+      </a>
+
+      <dl class="space-y-4 text-sm">
+        <div>
+          <dt class="text-muted">Office</dt>
+          <dd class="text-ink-900">WeWork Prestige Central, Pune, Maharashtra 411001</dd>
+        </div>
+        <div>
+          <dt class="text-muted">Phone</dt>
+          <dd class="tick text-ink-900">+91 98765 43210</dd>
+        </div>
+        <div>
+          <dt class="text-muted">Email</dt>
+          <dd class="tick text-ink-900">hello&#64;quantsmoney.in</dd>
+        </div>
+        <div>
+          <dt class="text-muted">Onboarding</dt>
+          <dd class="text-ink-900">Fully virtual, PAN-India support</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-3">
+      @if (!submitted()) {
+        <form #leadForm="ngForm" (ngSubmit)="onSubmit(leadForm)" class="bg-panel border border-line rounded-2xl p-6 sm:p-8 space-y-5">
+          <div>
+            <label for="name" class="block text-sm font-medium text-ink-700 mb-1.5">Full name</label>
+            <input
+              id="name" name="name" type="text" required
+              [(ngModel)]="model.name" #nameRef="ngModel"
+              class="w-full border border-line rounded-md px-3.5 py-2.5 text-sm focus:border-quant-600"
+              placeholder="Aditi Sharma"
+            />
+            @if (nameRef.invalid && nameRef.touched) {
+              <p class="text-xs text-red-600 mt-1">Please enter your name.</p>
+            }
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="mobile" class="block text-sm font-medium text-ink-700 mb-1.5">Mobile number (WhatsApp)</label>
+              <input
+                id="mobile" name="mobile" type="tel" required pattern="^[6-9]\d{9}$"
+                [(ngModel)]="model.mobile" #mobileRef="ngModel"
+                class="w-full border border-line rounded-md px-3.5 py-2.5 text-sm tick focus:border-quant-600"
+                placeholder="98765 43210"
+              />
+              @if (mobileRef.invalid && mobileRef.touched) {
+                <p class="text-xs text-red-600 mt-1">Enter a valid 10-digit mobile number.</p>
+              }
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-ink-700 mb-1.5">Email</label>
+              <input
+                id="email" name="email" type="email" required
+                [(ngModel)]="model.email" #emailRef="ngModel"
+                class="w-full border border-line rounded-md px-3.5 py-2.5 text-sm focus:border-quant-600"
+                placeholder="aditi@email.com"
+              />
+              @if (emailRef.invalid && emailRef.touched) {
+                <p class="text-xs text-red-600 mt-1">Enter a valid email address.</p>
+              }
+            </div>
+          </div>
+
+          <div>
+            <label for="city" class="block text-sm font-medium text-ink-700 mb-1.5">City</label>
+            <input
+              id="city" name="city" type="text" required
+              [(ngModel)]="model.city" #cityRef="ngModel"
+              class="w-full border border-line rounded-md px-3.5 py-2.5 text-sm focus:border-quant-600"
+              placeholder="Pune"
+            />
+            @if (cityRef.invalid && cityRef.touched) {
+              <p class="text-xs text-red-600 mt-1">Please enter your city.</p>
+            }
+          </div>
+
+          <div>
+            <label for="budget" class="block text-sm font-medium text-ink-700 mb-1.5">Investment budget</label>
+            <select
+              id="budget" name="budget"
+              [(ngModel)]="model.budget"
+              class="w-full border border-line rounded-md px-3.5 py-2.5 text-sm bg-white focus:border-quant-600"
+            >
+              @for (opt of budgetOptions; track opt) {
+                <option [value]="opt">{{ opt }}</option>
+              }
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-ink-900 hover:bg-ink-800 text-white text-sm font-semibold px-5 py-3 rounded-md transition-colors"
+          >
+            Request Consultation
+          </button>
+
+          <p class="text-[11px] text-muted leading-relaxed">
+            By submitting, you agree to our
+            <a routerLink="/privacy-policy" class="underline underline-offset-2">Privacy Policy</a> and
+            consent to be contacted regarding mutual fund distribution services.
+          </p>
+        </form>
+      } @else {
+        <div class="bg-signal-50 border border-signal-600/30 rounded-2xl p-8 text-center">
+          <div class="w-12 h-12 rounded-full bg-signal-600 text-white flex items-center justify-center mx-auto mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 class="font-display font-bold text-xl text-ink-900 mb-2">Request received</h2>
+          <p class="text-muted text-sm">Someone from our desk will reach out to {{ model.name }} shortly. You can also message us on WhatsApp for a faster response.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
